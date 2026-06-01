@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="logo">amazon<span>.ee</span></a>
+  <div class="nav-deliver">
+    <span>Hello, sign in</span>
+    Deliver to
+  </div>
+  <div class="search-wrap">
+    <select class="search-cat">
+      <option>All</option>
+      <option>Electronics</option>
+      <option>Books</option>
+      <option>Clothing</option>
+      <option>Home</option>
+    </select>
+    <input type="text" placeholder="Search Amazon" />
+    <button aria-label="Search">🔍</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-btn">Hello, sign in<span>Account &amp; Lists</span></div>
+    <div class="nav-btn">Returns<span>&amp; Orders</span></div>
+    <div class="nav-cart"><span class="count" id="cart-count">0</span> 🛒 Cart</div>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-item" onclick="showMain()">☰ All</div>
+  <div class="subnav-item">Customer Service</div>
+  <div class="subnav-item" id="gift-cards-tab" onclick="showGiftCards()">Gift Cards</div>
+</div>
+
+<div id="main-content">
+
+  <div class="page">
+
+    <p class="section-title">Shop by category</p>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Gaming accessories</h3>
+        <img src="https://images.unsplash.com/photo-1593640408182-31c228b61e08?w=300&q=80" alt="gaming" />
+        <a href="#" class="card-link">Shop now</a>
+      </div>
+      <div class="card">
+        <h3>Refresh your space</h3>
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" alt="furniture" />
+        <a href="#" class="card-link">Shop furniture</a>
+      </div>
+      <div class="card">
+        <h3>New in kitchen</h3>
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80" alt="kitchen" />
+        <a href="#" class="card-link">See more</a>
+      </div>
+      <div class="card">
+        <h3>Books &amp; reading</h3>
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&q=80" alt="books" />
+        <a href="#" class="card-link">Explore books</a>
+      </div>
+    </div>
+
+    <div class="products-section">
+      <p class="section-title">Best sellers in electronics</p>
+      <div class="products-grid" id="products-grid">
+        <div class="product">
+          <span class="product-badge">#1 Best Seller</span>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="headphones" />
+          <div class="product-title">Wireless Noise Cancelling Headphones</div>
+          <div class="product-stars">★★★★☆ (4,821)</div>
+          <div class="product-price">$49.99</div>
+          <button class="add-btn" onclick="addToCart('Wireless Headphones', 49.99)">Add to cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="watch" />
+          <div class="product-title">Smart Watch Fitness Tracker</div>
+          <div class="product-stars">★★★★★ (2,108)</div>
+          <div class="product-price">$34.99</div>
+          <button class="add-btn" onclick="addToCart('Smart Watch', 34.99)">Add to cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&q=80" alt="speaker" />
+          <div class="product-title">Portable Bluetooth Speaker</div>
+          <div class="product-stars">★★★★☆ (9,334)</div>
+          <div class="product-price">$24.95</div>
+          <button class="add-btn" onclick="addToCart('Bluetooth Speaker', 24.95)">Add to cart</button>
+        </div>
+        <div class="product">
+          <span class="product-badge">Sale</span>
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80" alt="camera" />
+          <div class="product-title">Instant Print Camera</div>
+          <div class="product-stars">★★★★☆ (1,562)</div>
+          <div class="product-price">$79.00</div>
+          <button class="add-btn" onclick="addToCart('Instant Camera', 79.00)">Add to cart</button>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=200&q=80" alt="earbuds" />
+          <div class="product-title">True Wireless Earbuds Pro</div>
+          <div class="product-stars">★★★★★ (6,720)</div>
+          <div class="product-price">$29.99</div>
+          <button class="add-btn" onclick="addToCart('Wireless Earbuds', 29.99)">Add to cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="seller-form">
+      <h2>List a new product</h2>
+      <div class="form-row">
+        <label for="pname">Product name</label>
+        <input type="text" id="pname" placeholder="e.g. Wireless Headphones" />
+      </div>
+      <div class="form-row">
+        <label for="pprice">Price (USD)</label>
+        <input type="text" id="pprice" placeholder="e.g. 29.99" />
+      </div>
+      <div class="form-row">
+        <label for="pimg">Image URL</label>
+        <input type="text" id="pimg" placeholder="https://..." />
+      </div>
+      <div class="form-row">
+        <label for="pdesc">Description</label>
+        <textarea id="pdesc" placeholder="Describe your product…"></textarea>
+      </div>
+      <button class="amazon-btn" onclick="listProduct()">List product</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="page" id="gift-page" style="display:none">
+  <div class="gift-section">
+    <h2>🎁 Amazon Gift Cards</h2>
+    <p class="subtitle">Give the gift of anything — delivered instantly by email.</p>
+    <div class="gift-grid">
+      <div class="gift-card-item">
+        <div class="gc-img" style="background:#c45500">🎂</div>
+        <div class="gc-body">
+          <div class="gc-name">Birthday</div>
+          <div class="gc-amounts" data-name="Birthday Gift Card">
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$10</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$25</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$50</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$100</button>
+          </div>
+          <button class="add-btn" onclick="addGiftCard(this)">Add to cart</button>
+        </div>
+      </div>
+      <div class="gift-card-item">
+        <div class="gc-img" style="background:#007185">🎄</div>
+        <div class="gc-body">
+          <div class="gc-name">Holiday</div>
+          <div class="gc-amounts" data-name="Holiday Gift Card">
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$10</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$25</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$50</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$100</button>
+          </div>
+          <button class="add-btn" onclick="addGiftCard(this)">Add to cart</button>
+        </div>
+      </div>
+      <div class="gift-card-item">
+        <div class="gc-img" style="background:#4a235a">💍</div>
+        <div class="gc-body">
+          <div class="gc-name">Wedding</div>
+          <div class="gc-amounts" data-name="Wedding Gift Card">
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$25</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$50</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$100</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$200</button>
+          </div>
+          <button class="add-btn" onclick="addGiftCard(this)">Add to cart</button>
+        </div>
+      </div>
+      <div class="gift-card-item">
+        <div class="gc-img" style="background:#1a5276">🎓</div>
+        <div class="gc-body">
+          <div class="gc-name">Graduation</div>
+          <div class="gc-amounts" data-name="Graduation Gift Card">
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$10</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$25</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$50</button>
+            <button class="gc-amt-btn" onclick="selectAmt(this)">$100</button>
+          </div>
+          <button class="add-btn" onclick="addGiftCard(this)">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="cart-section" id="cart-section">
+    <h2>Shopping Cart</h2>
+    <div id="cart-items">
+      <p style="font-size:14px;color:#555;padding:10px 0">Your cart is empty.</p>
+    </div>
+    <div class="cart-total" id="cart-total" style="display:none">
+      <span>Subtotal (<span id="item-count">0</span> item<span id="item-plural"></span>): </span>
+      <span class="subtotal-price" id="cart-subtotal">$0.00</span><br/>
+      <button class="checkout-btn" onclick="showCheckout()">Proceed to checkout</button>
+    </div>
+  </div>
+</div>
+
+<div class="page checkout-page" id="checkout-shipping">
+  <span class="back-link" onclick="showCart()">← Back to cart</span>
+  <div class="checkout-steps">
+    <div class="step active"><span class="step-num">1</span> Shipping</div>
+    <div class="step-divider"></div>
+    <div class="step"><span class="step-num">2</span> Review</div>
+    <div class="step-divider"></div>
+    <div class="step"><span class="step-num">3</span> Confirm</div>
+  </div>
+  <div class="checkout-card">
+    <h2>Shipping address</h2>
+    <div class="form-2col">
+      <div class="form-row">
+        <label for="s-fname">First name</label>
+        <input type="text" id="s-fname" placeholder="John" />
+      </div>
+      <div class="form-row">
+        <label for="s-lname">Last name</label>
+        <input type="text" id="s-lname" placeholder="Smith" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="s-addr">Street address</label>
+      <input type="text" id="s-addr" placeholder="123 Main St" />
+    </div>
+    <div class="form-row">
+      <label for="s-addr2">Apartment, suite, etc. (optional)</label>
+      <input type="text" id="s-addr2" placeholder="Apt 4B" />
+    </div>
+    <div class="form-2col">
+      <div class="form-row">
+        <label for="s-city">City</label>
+        <input type="text" id="s-city" placeholder="New York" />
+      </div>
+      <div class="form-row">
+        <label for="s-zip">ZIP code</label>
+        <input type="text" id="s-zip" placeholder="10001" />
+      </div>
+    </div>
+        <label for="s-country">Country</label>
+        <input type="text" id="s-country" placeholder="Country" value="Eesti" />
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="s-phone">Phone number</label>
+      <input type="text" id="s-phone" placeholder="+1 (555) 000-0000" />
+    </div>
+    <br/>
+    <button class="amazon-btn" onclick="goToReview()">Continue to review</button>
+  </div>
+</div>
+
+<div class="page checkout-page" id="checkout-review">
+  <span class="back-link" onclick="goToShipping()">← Back to shipping</span>
+  <div class="checkout-steps">
+    <div class="step done"><span class="step-num">✓</span> Shipping</div>
+    <div class="step-divider"></div>
+    <div class="step active"><span class="step-num">2</span> Review</div>
+    <div class="step-divider"></div>
+    <div class="step"><span class="step-num">3</span> Confirm</div>
+  </div>
+  <div class="checkout-card">
+    <h2>Shipping to</h2>
+    <div class="checkout-address-display" id="review-address"></div>
+    <h2>Order summary</h2>
+    <div id="review-items"></div>
+    <div class="checkout-summary-total">
+      <span>Order total</span>
+      <span id="review-total">$0.00</span>
+    </div>
+    <br/>
+    <button class="amazon-btn" onclick="placeOrder()">Place your order</button>
+  </div>
+</div>
+
+<div class="page checkout-page" id="checkout-confirm">
+  <div class="checkout-card">
+    <div class="confirm-box">
+      <div class="checkmark">✅</div>
+      <h2>Order placed!</h2>
+      <p>Thank you for your order. A confirmation has been sent to your email.</p>
+      <div class="order-num" id="confirm-order-num"></div>
+      <p id="confirm-address" style="font-size:13px;color:#555;margin-top:8px;"></p>
+      <br/>
+      <button class="amazon-btn" onclick="continueShopping()">Continue shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ Back to top</div>
+<div class="footer-mid">
+  <div class="footer-col">
+    <b>Get to Know Us</b>
+    <a href="#">Careers</a>
+    <a href="#">About Amazon</a>
+    <a href="#">Investor Relations</a>
+    <a href="#">Amazon Devices</a>
+  </div>
+  <div class="footer-col">
+    <b>Make Money with Us</b>
+    <a href="#">Sell products on Amazon</a>
+    <a href="#">Sell on Amazon Business</a>
+    <a href="#">Become an Affiliate</a>
+    <a href="#">Advertise Your Products</a>
+  </div>
+  <div class="footer-col">
+    <b>Amazon Payment Products</b>
+    <a href="#">Amazon Business Card</a>
+    <a href="#">Shop with Points</a>
+    <a href="#">Reload Your Balance</a>
+    <a href="#">Amazon Currency Converter</a>
+  </div>
+  <div class="footer-col">
+    <b>Let Us Help You</b>
+    <a href="#">Your Account</a>
+    <a href="#">Your Orders</a>
+    <a href="#">Shipping Rates &amp; Policies</a>
+    <a href="#">Returns &amp; Replacements</a>
+    <a href="#">Help</a>
+  </div>
+</div>
+<div class="footer-bottom">
+  © 2026 <span>amazon</span>.ee, Inc. or its affiliates. All rights reserved.
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
